@@ -1,0 +1,470 @@
+/* ==========================================================================
+   CyberGuard ScamShield — Frosted Light Aurora Glassmorphism Theme
+   Pastel Mint (#CCFBF1), Ice Blue (#E0F2FE), Lavender (#EDE9FE), Warm White (#F8FAFC)
+   ========================================================================== */
+
+:root {
+  --cursor-x: 50vw;
+  --cursor-y: 30vh;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow:
+    0 4px 20px -2px rgba(15, 23, 42, 0.05),
+    0 12px 36px -6px rgba(99, 102, 241, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --accent-indigo: #6366f1;
+  --accent-teal: #14b8a6;
+  --accent-coral: #f43f5e;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f8fafc;
+  overflow-x: hidden;
+}
+
+.font-mono-hud {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums-tight {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+/* ==================== ANIMATED AURORA MESH CANVAS ==================== */
+.aurora-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(204, 251, 241, 0.85) 0%, transparent 45%),
+    radial-gradient(circle at 85% 18%, rgba(224, 242, 254, 0.9) 0%, transparent 48%),
+    radial-gradient(circle at 75% 82%, rgba(237, 233, 254, 0.85) 0%, transparent 48%),
+    radial-gradient(circle at 20% 80%, rgba(248, 250, 252, 0.95) 0%, transparent 50%),
+    linear-gradient(135deg, #f8fafc 0%, #f0f9ff 50%, #f5f3ff 100%);
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.65;
+  will-change: transform;
+}
+
+.aurora-blob-1 {
+  width: 440px;
+  height: 440px;
+  top: -100px;
+  left: -80px;
+  background: #ccfbf1;
+  animation: aurora-drift-1 22s ease-in-out infinite alternate;
+}
+
+.aurora-blob-2 {
+  width: 480px;
+  height: 480px;
+  top: 10%;
+  right: -120px;
+  background: #e0f2fe;
+  animation: aurora-drift-2 26s ease-in-out infinite alternate;
+}
+
+.aurora-blob-3 {
+  width: 420px;
+  height: 420px;
+  bottom: -110px;
+  left: 35%;
+  background: #ede9fe;
+  animation: aurora-drift-3 24s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift-1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(60px, 45px) scale(1.1); }
+}
+
+@keyframes aurora-drift-2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-70px, 55px) scale(1.08); }
+}
+
+@keyframes aurora-drift-3 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(45px, -50px) scale(1.12); }
+}
+
+/* ==================== GLOBAL CURSOR AURORA SPOTLIGHT ==================== */
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--cursor-x) var(--cursor-y),
+    rgba(99, 102, 241, 0.08),
+    rgba(20, 184, 166, 0.05) 38%,
+    transparent 70%
+  );
+}
+
+/* ==================== FROSTED GLASS CARDS & SIDEBAR ==================== */
+.aurora-sidebar {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-right: 1px solid var(--glass-border);
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.03);
+}
+
+.aurora-topbar {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.aurora-card {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.22s var(--ease-smooth),
+    box-shadow 0.22s var(--ease-smooth),
+    border-color 0.22s var(--ease-smooth);
+}
+
+.aurora-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--card-mx, -200px) var(--card-my, -200px),
+    rgba(99, 102, 241, 0.42),
+    rgba(20, 184, 166, 0.25) 45%,
+    transparent 75%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.aurora-card:hover::before {
+  opacity: 1;
+}
+
+.aurora-card:hover {
+  box-shadow:
+    0 10px 28px -4px rgba(15, 23, 42, 0.08),
+    0 18px 42px -8px rgba(99, 102, 241, 0.1);
+}
+
+.hud-panel {
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+/* Pastel Diagnostic Card Tints */
+.diag-mint {
+  background: linear-gradient(145deg, rgba(204, 251, 241, 0.58) 0%, rgba(255, 255, 255, 0.78) 100%);
+}
+
+.diag-sky {
+  background: linear-gradient(145deg, rgba(224, 242, 254, 0.65) 0%, rgba(255, 255, 255, 0.78) 100%);
+}
+
+.diag-lavender {
+  background: linear-gradient(145deg, rgba(237, 233, 254, 0.65) 0%, rgba(255, 255, 255, 0.78) 100%);
+}
+
+.diag-amber {
+  background: linear-gradient(145deg, rgba(254, 243, 199, 0.62) 0%, rgba(255, 255, 255, 0.78) 100%);
+}
+
+/* ==================== GRADIENT & MAGNETIC BUTTONS ==================== */
+.btn-aurora {
+  background: linear-gradient(135deg, #6366f1 0%, #14b8a6 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 20px -4px rgba(99, 102, 241, 0.42);
+  transition: transform 0.16s var(--ease-smooth), box-shadow 0.16s var(--ease-smooth), filter 0.16s ease;
+}
+
+.btn-aurora:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 26px -4px rgba(20, 184, 166, 0.45);
+}
+
+.magnetic-btn {
+  will-change: transform;
+  transition: transform 0.18s var(--ease-smooth);
+}
+
+/* ==================== SIDEBAR NAVIGATION ==================== */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: all 0.16s var(--ease-smooth);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.nav-item.active {
+  color: #0f172a;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(99, 102, 241, 0.25);
+  box-shadow:
+    inset 3px 0 0 #6366f1,
+    0 2px 10px rgba(99, 102, 241, 0.08);
+}
+
+.nav-item.active svg {
+  color: #6366f1;
+}
+
+/* ==================== LIVE MARQUEE TICKER ==================== */
+.ticker-wrap {
+  overflow: hidden;
+  position: relative;
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ==================== VIEW TRANSITIONS & CHIPS ==================== */
+.view-section {
+  animation: view-enter 0.2s var(--ease-smooth);
+}
+
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.16s var(--ease-smooth);
+}
+
+.flag-chip:hover {
+  border-color: #6366f1;
+  color: #312e81;
+}
+
+.flag-chip.selected {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(20, 184, 166, 0.14));
+  border-color: #6366f1;
+  color: #312e81;
+  font-weight: 600;
+}
+
+/* Segmented LED Telemetry Bar */
+.led-bar {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.led-segment {
+  height: 8px;
+  flex: 1;
+  border-radius: 2px;
+  background: rgba(15, 23, 42, 0.09);
+  transition: background-color 0.25s ease;
+}
+
+.led-segment.active-rose {
+  background: #f43f5e;
+  box-shadow: 0 0 8px rgba(244, 63, 94, 0.45);
+}
+
+.led-segment.active-amber {
+  background: #f59e0b;
+}
+
+.led-segment.active-emerald {
+  background: #14b8a6;
+}
+
+/* Face-Scan Laser Sweep */
+.scan-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.laser-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #6366f1 20%, #ffffff 50%, #14b8a6 80%, transparent 100%);
+  box-shadow: 0 0 14px 3px rgba(99, 102, 241, 0.55);
+  z-index: 20;
+  animation: laser-scan 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes laser-scan {
+  0% { top: 6%; opacity: 0.9; }
+  50% { top: 92%; opacity: 1; }
+  100% { top: 6%; opacity: 0.9; }
+}
+
+/* Pulsing Incoming Call Ring */
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::before,
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  border: 2px solid rgba(99, 102, 241, 0.4);
+  animation: call-pulse 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.pulse-ring::after {
+  animation-delay: 1s;
+}
+
+@keyframes call-pulse {
+  0% { transform: scale(0.95); opacity: 0.85; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* Audio Waveform Bars */
+.wave-bar {
+  width: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #6366f1, #14b8a6);
+  animation: wave-bounce 1s ease-in-out infinite;
+}
+
+@keyframes wave-bounce {
+  0%, 100% { height: 6px; opacity: 0.4; }
+  50% { height: 22px; opacity: 0.95; }
+}
+
+/* India Map Pin Pulse */
+.map-pin-pulse {
+  animation: pin-pulse 2.2s ease-out infinite;
+  transform-origin: center;
+}
+
+@keyframes pin-pulse {
+  0% { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* Clean Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob,
+  .ticker-track,
+  .laser-line,
+  .wave-bar,
+  .map-pin-pulse,
+  .pulse-ring::before,
+  .pulse-ring::after {
+    animation: none !important;
+  }
+
+  .aurora-card,
+  .magnetic-btn {
+    transform: none !important;
+    transition: none !important;
+  }
+}
